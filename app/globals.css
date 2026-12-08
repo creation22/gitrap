@@ -439,6 +439,246 @@ footer a { color: var(--mid); text-decoration: underline; text-decoration-color:
 .c-end .method { font-size: clamp(11px, 1.5vh, 13px); color: #76767e; margin: 0; max-width: 80ch; line-height: 1.6; }
 
 
+/* ------------------------------------------------ the hero
+   Two columns: the ask on the left, a real wrap on the right. Square
+   corners and hairline rules throughout, which is the whole look. The
+   report deck keeps its rounded cards; this is the shop window only. */
+
+.hero2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 6vw, 92px);
+  align-items: start;
+  padding: clamp(42px, 7vh, 86px) 0 clamp(40px, 6vh, 72px);
+}
+
+.hcopy { min-width: 0; }
+
+.eyebrow.sq {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--mid);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.eyebrow.sq::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--blue);
+  flex: 0 0 auto;
+}
+
+.hero2 h1 {
+  font-size: clamp(38px, 5.3vw, 66px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  margin: 22px 0 0;
+  max-width: none;
+}
+.hero2 h1 span { display: block; }
+
+.hero2 .lede {
+  margin: 26px 0 0;
+  max-width: 44ch;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.5;
+  color: var(--mid);
+}
+.hero2 .lede b { color: var(--ink); font-weight: 600; }
+
+/* the input row: one square box, black button welded to its right edge */
+.hero2 .form { margin: 34px 0 0; max-width: 600px; }
+.hero2 .field {
+  border-radius: 0;
+  border: 1px solid var(--ink);
+  box-shadow: none;
+  padding: 0;
+  gap: 0;
+  align-items: stretch;
+}
+.hero2 .field:focus-within { box-shadow: none; border-color: var(--blue); }
+.hero2 .at { padding-left: 18px; display: flex; align-items: center; color: var(--faint); }
+.hero2 .at { letter-spacing: 0; }
+.hero2 .field input { padding: 19px 10px 19px 8px; font-size: 19px; }
+.hero2 .go {
+  border-radius: 0;
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  padding: 0 clamp(20px, 2.4vw, 34px);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.hero2 .go:hover { background: var(--blue); }
+.hero2 .go:disabled { opacity: 0.45; }
+
+.trust2 {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 20px;
+  margin: 20px 0 0;
+}
+.trust2 li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--faint);
+}
+.trust2 li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--line2);
+  flex: 0 0 auto;
+}
+.trust2 li.on { color: var(--ink); font-weight: 600; }
+.trust2 li.on::before { background: var(--blue); }
+
+/* ------------------------------------------------ the stacked sample */
+
+.hshow { min-width: 0; }
+
+.stack { position: relative; padding: 26px 26px 0 0; }
+.sh {
+  position: absolute;
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line2);
+}
+.sh1 { inset: 13px 13px 13px 13px; transform: translate(13px, -13px); }
+.sh2 { inset: 13px 13px 13px 13px; transform: translate(26px, -26px); }
+.sh3 { inset: 13px 13px 13px 13px; transform: translate(39px, -39px); }
+
+.pv {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--ink);
+  padding: clamp(14px, 1.5vw, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.pv-empty { align-items: center; justify-content: center; min-height: 420px; color: var(--faint); font-size: 13px; text-align: center; }
+
+.pv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+.pv-top b { color: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
+.pv-top i { font-style: normal; padding-left: 9px; margin-left: 9px; border-left: 1px solid var(--line2); }
+
+.pv-who { display: flex; align-items: center; gap: 11px; }
+.pv-who img { border-radius: 50%; flex: 0 0 auto; }
+.pv-who b { display: block; font-size: 17px; letter-spacing: -0.025em; }
+.pv-who span { display: block; font-size: 12px; color: var(--faint); margin-top: 1px; }
+
+.pv-arch {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(27px, 2.8vw, 36px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--blue);
+}
+
+.pv-badge {
+  align-self: flex-start;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 7px 12px;
+  max-width: 100%;
+}
+
+.pv-line { font-size: 13px; line-height: 1.45; color: var(--mid); }
+
+.pv-heat { padding: 2px 0 1px; }
+.pv-heat .heat { max-height: 74px; }
+
+.pv-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.pv-stats b { display: block; font-size: clamp(19px, 1.9vw, 25px); letter-spacing: -0.035em; }
+.pv-stats i { display: block; font-style: normal; font-size: 11.5px; color: var(--faint); margin-top: 1px; }
+
+.pv-quote { border: 1px solid var(--line2); padding: 10px 12px; }
+.pv-quote header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10.5px;
+  color: var(--faint);
+  margin-bottom: 5px;
+}
+.pv-quote p {
+  font-size: 12.5px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pv-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--faint);
+  /* the page's own footer rule would otherwise add 116px of padding here */
+  border-top: 0;
+  padding: 0;
+  margin-top: 2px;
+}
+
+.chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.chip2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border: 1px solid var(--line2);
+  background: var(--card);
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+.chip2:first-child { border-color: var(--ink); }
+.chip2:hover { border-color: var(--blue); color: var(--blue); }
+.chip2 img { border-radius: 50%; flex: 0 0 auto; }
+.chip2 b { font-size: 13.5px; font-weight: 600; letter-spacing: -0.015em; overflow: hidden; text-overflow: ellipsis; }
+
+.shownote { margin-top: 14px; font-size: 12.5px; color: var(--faint); }
+.shownote a { color: var(--mid); }
+
+@media (max-width: 940px) {
+  .hero2 { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .hero2 h1 { max-width: 14ch; }
+  .hshow { max-width: 520px; }
+  .stack { padding: 20px 20px 0 0; }
+}
+@media (max-width: 520px) {
+  .chips { grid-template-columns: 1fr; }
+  .sh3 { display: none; }
+  .hero2 .field input { font-size: 16px; padding: 16px 8px 16px 2px; }
+}
+
 /* ------------------------------------------------ charts
    Every chart is server rendered SVG. Sizes use vh so a card still fits a
    short window; the narrow screen block below tightens them again. */

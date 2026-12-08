@@ -1,5 +1,16 @@
 import Form from "@/components/Form";
-import { wrapYear } from "@/lib/github";
+import Preview from "@/components/Preview";
+import { analyze } from "@/lib/analyze";
+import { getWrap, wrapYear } from "@/lib/github";
+import { predict } from "@/lib/predict";
+import { profileWork } from "@/lib/work";
+
+// The hero card is a real wrap, refreshed with the page.
+export const revalidate = 3600;
+
+// A busy account makes a better shop window than a famous quiet one:
+// torvalds opens about two pull requests a year.
+const SHOWCASE = "sindresorhus";
 
 const year = wrapYear();
 
@@ -20,8 +31,8 @@ const GETS: [string, string, string][] = [
   ["07", "the inflection", "the month the year changed gear, found by comparing everything before it to everything after."],
   ["08", "your languages", "real byte shares across every repo you own, not a coloured bar you cannot read."],
   ["09", "fix or feat", "whether you build things or repair them, read off your own pull request titles."],
-  ["10", "four verses and a hook", "an actual rap, written from your actual numbers. every figure in it is cited underneath."],
-  ["11", "the roast", "one paragraph, no mercy, picked by whichever number deserves it most."],
+  ["10", "what you actually work on", "every pull request title scored into twelve domains, drawn as a donut you can read in a second."],
+  ["11", "three employers that fit", "2,346 real companies scored against your year. the top three, with their logos."],
   ["12", `${year + 1}, predicted`, "seven outcomes with odds that add to 100, the signals behind them, and what would move them."],
 ];
 
@@ -54,10 +65,10 @@ const FAQ: [string, string[]][] = [
     ],
   ],
   [
-    "is the rap written by an ai on the spot?",
+    "how are the company matches worked out?",
     [
-      "no. the verses are assembled from your numbers by a fixed set of rules, so the same account always gets the same bars and a shared link never changes under you.",
-      "every figure in a verse is printed underneath it, so you can check the maths against your own profile.",
+      "2,346 real employers are each tagged with the kind of engineer they hire and how high their bar is. your pull request titles, languages and throughput are scored against those tags.",
+      "the tags are per sector rather than per company, so the model cannot tell two firms in the same sector apart. that is why you get the leading company of each of your three best sectors, not three names from one sector.",
     ],
   ],
   [
@@ -76,7 +87,25 @@ const FAQ: [string, string[]][] = [
   ],
 ];
 
-export default function Home() {
+export default async function Home() {
+  // If the token is missing or github is down, the hero simply loses its
+  // sample card. The page still works, which is the point of it.
+  let sample: React.ReactNode = null;
+  try {
+    const a = analyze(await getWrap(SHOWCASE));
+    const w = profileWork(a);
+    sample = (
+      <Preview
+        a={a}
+        p={predict(a)}
+        domain={w.domains[0]?.label ?? null}
+        topPr={a.prTitles.find((title) => title.length > 24 && title.length < 118) ?? null}
+      />
+    );
+  } catch {
+    sample = null;
+  }
+
   return (
     <>
       <div className="navwrap">
@@ -96,39 +125,51 @@ export default function Home() {
       </div>
 
       <div className="page" id="top">
-        <header className="hero">
-          <span className="badge">
-            <span className="dot">g</span> not made by <b>github</b>
-          </span>
+        <header className="hero2">
+          <div className="hcopy">
+            <p className="eyebrow sq">github wrapped {year}</p>
 
-          <h1>
-            github wrapped {year} <span className="it">your year, rapped back to you.</span>
-          </h1>
+            <h1>
+              <span>your year on github,</span>
+              <span className="it">read back to you.</span>
+            </h1>
 
-          <p className="lede">
-            type a username. get <b>your numbers</b>, <b>your loudest day</b>, <b>your streak</b>, four verses
-            written from your commit log, a roast you did not ask for, and the odds on where you land in{" "}
-            {year + 1}.
-          </p>
+            <p className="lede">
+              type a username. get <b>your numbers</b>, <b>what you actually work on</b>, <b>your era</b>, a
+              roast, and <b>three employers</b> out of 2,346 that fit you.
+            </p>
 
-          <Form autoFocus id="hero" />
+            <Form autoFocus id="hero" />
 
-          <div className="trust">
-            <span>no login</span>
-            <span>public data only</span>
-            <span>under ten seconds</span>
-            <span>free, no credits</span>
-            <span>works on anybody</span>
+            <ul className="trust2">
+              <li className="on">free, no credits</li>
+              <li>no login</li>
+              <li>public data only</li>
+              <li>any public account</li>
+              <li>about five seconds</li>
+            </ul>
           </div>
 
-          <div className="samples">
-            {SAMPLES.map((s) => (
-              <a className="sample" key={s.login} href={`/${s.login}`}>
-                <img src={`https://github.com/${s.login}.png?size=80`} alt="" width={36} height={36} />
-                <b>@{s.login}</b>
-                <small>{s.note}</small>
-              </a>
-            ))}
+          <div className="hshow">
+            <div className="stack">
+              <span className="sh sh3" />
+              <span className="sh sh2" />
+              <span className="sh sh1" />
+              {sample ?? <div className="pv pv-empty">set GITHUB_TOKEN to see a live wrap here</div>}
+            </div>
+
+            <div className="chips">
+              {SAMPLES.map((s) => (
+                <a className="chip2" key={s.login} href={`/${s.login}`}>
+                  <img src={`https://github.com/${s.login}.png?size=72`} alt="" width={30} height={30} />
+                  <b>@{s.login}</b>
+                </a>
+              ))}
+            </div>
+
+            <p className="shownote">
+              real wraps from the public api. open <a href={`/${SHOWCASE}`}>@{SHOWCASE}</a>
+            </p>
           </div>
         </header>
 
