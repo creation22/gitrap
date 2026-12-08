@@ -29,6 +29,7 @@ export type Analysis = {
   topPrefixes: { name: string; count: number }[];
   topScopes: { name: string; count: number }[];
   prByRepo: { name: string; count: number }[];
+  prTitles: string[];
   outsidePrs: number;
   dominantOrg: string | null;
   orgPrShare: number;
@@ -44,6 +45,7 @@ export type Analysis = {
   weekendShare: number;
   byMonth: { month: string; label: string; count: number }[];
   calendarCounts: number[];
+  calendarFirstDate: string;
   peaks: { index: number; label: string }[];
   inflection: { month: string; label: string; before: number; after: number } | null;
 
@@ -254,6 +256,7 @@ export function analyze(wrap: Wrap): Analysis {
     topPrefixes: sortMap(prefixes).slice(0, 6),
     topScopes: sortMap(scopes).slice(0, 8),
     prByRepo: sortMap(prRepos).slice(0, 8),
+    prTitles: prs.map((p) => p.title),
     outsidePrs,
     dominantOrg,
     orgPrShare,
@@ -271,6 +274,7 @@ export function analyze(wrap: Wrap): Analysis {
     weekendShare,
     byMonth,
     calendarCounts: days.map((d) => d.count),
+    calendarFirstDate: days[0]?.date ?? "",
     peaks: [busiestDay, secondBusiestDay]
       .filter((d): d is { date: string; count: number } => Boolean(d))
       .map((d) => ({
