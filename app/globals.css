@@ -440,3 +440,97 @@ footer a { color: var(--mid); text-decoration: underline; text-decoration-color:
   html { scroll-behavior: auto; }
   * { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
 }
+
+/* ====================================================== the deck
+   Inside a report, everything is a card. The only things sitting directly on
+   paper are the small labels that separate one group of cards from the next. */
+
+.deck { display: grid; gap: 20px; padding-top: 34px; padding-bottom: 78px; }
+.sideb .deck { padding-top: 56px; padding-bottom: 64px; }
+
+.dlabel { padding: 26px 2px 0; }
+.dlabel:first-child { padding-top: 0; }
+.dlabel h2 { font-size: clamp(26px, 3.5vw, 38px); }
+.dlabel .dsub { font-size: 15px; color: var(--mid); margin: 14px 0 0; max-width: 72ch; }
+
+.dcard {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 28px; box-shadow: var(--sh-sm);
+}
+.dcard-flush { padding: 0; overflow: hidden; }
+.dcard > h3 { margin-bottom: 4px; }
+.dcard.method p { font-size: 13.5px; color: var(--faint); line-height: 1.7; max-width: 86ch; }
+.dcard.method a { color: var(--mid); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+.dcard .notice { margin-top: 22px; }
+
+/* the deck supplies the rhythm, so the blocks inside it drop their own */
+.deck .tracks, .deck .verses, .deck .cards, .deck .roast, .deck .verdict,
+.deck .board, .deck .signals, .deck .movers, .deck .share { margin-top: 0; }
+.deck .tracks { border: 0; border-radius: 0; box-shadow: none; }
+
+/* ------------------------------------------------ the card you send people */
+
+.wrapcard {
+  background: var(--card); border: 1px solid var(--line2); border-radius: var(--r-lg);
+  padding: 30px; box-shadow: var(--sh);
+}
+@media (max-width: 560px) { .wrapcard { padding: 22px; } }
+
+.wc-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 22px;
+}
+.wc-brand { font-size: 15px; font-weight: 800; letter-spacing: -0.04em; display: inline-flex; align-items: center; gap: 1px; }
+.wc-brand span { color: var(--blue); }
+.wc-brand em {
+  font-style: normal; font-weight: 500; font-size: 13px; color: var(--faint);
+  letter-spacing: -0.01em; margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--line2);
+}
+.wc-handle { font-size: 13px; color: var(--faint); font-weight: 500; }
+
+.wc-who { display: flex; align-items: center; gap: 13px; }
+.wc-who img { width: 46px; height: 46px; border-radius: 50%; background: var(--wash); }
+.wc-who b { display: block; font-size: 16.5px; font-weight: 700; letter-spacing: -0.032em; }
+.wc-who span { display: block; font-size: 13px; color: var(--faint); font-weight: 500; }
+
+.wc-title {
+  font-family: var(--serif); font-style: italic; color: var(--blue);
+  font-size: clamp(36px, 6vw, 58px); line-height: 1; letter-spacing: -0.02em;
+  margin: 24px 0 0; max-width: none;
+}
+.wc-pill {
+  display: inline-block; margin-top: 16px;
+  background: var(--blue); color: #fff;
+  font-size: 13px; font-weight: 600; letter-spacing: -0.015em;
+  padding: 7px 15px; border-radius: var(--r-xs);
+}
+.wc-line { font-size: 16px; color: var(--mid); margin: 18px 0 0; max-width: 54ch; }
+
+.wc-wave { margin-top: 24px; }
+.wc-wave canvas { display: block; width: 100%; height: 118px; }
+
+.wc-stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  overflow: hidden; margin-top: 20px;
+}
+@media (max-width: 620px) { .wc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wc-stats > div { background: var(--card); padding: 16px 14px 17px; }
+.wc-stats b { display: block; font-size: 27px; font-weight: 800; line-height: 1; letter-spacing: -0.048em; }
+.wc-stats i { display: block; font-style: normal; font-size: 12.5px; color: var(--faint); margin-top: 8px; font-weight: 500; }
+
+.wc-box {
+  margin-top: 18px; background: var(--blue-wash); border: 1px solid var(--blue-line);
+  border-radius: var(--r-sm); padding: 17px 18px;
+}
+.wc-boxlabel { display: block; font-size: 12px; font-weight: 600; color: var(--blue-ink); margin-bottom: 7px; }
+.wc-box b { display: block; font-size: 16.5px; font-weight: 700; letter-spacing: -0.032em; line-height: 1.3; }
+.wc-odds { display: block; font-size: 13px; color: var(--mid); margin-top: 6px; font-weight: 500; }
+
+.wc-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 22px; padding-top: 17px; border-top: 1px solid var(--line);
+  font-size: 12.5px; color: var(--faint); font-weight: 500;
+}
+.wc-foot span:last-child { font-weight: 700; color: var(--ink); letter-spacing: -0.03em; }
