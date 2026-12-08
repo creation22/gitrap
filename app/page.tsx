@@ -6,13 +6,13 @@ const year = wrapYear();
 const SAMPLES = [
   { login: "torvalds", note: "the one everybody asks for first" },
   { login: "gaearon", note: "a react year, read back" },
-  { login: "sindresorhus", note: "what a thousand packages looks like" },
+  { login: "sindresorhus", note: "a thousand packages deep" },
   { login: "creation22", note: "410 pull requests in ten weeks" },
 ];
 
-const GETS = [
+const GETS: [string, string, string][] = [
   ["01", "your numbers", "contributions, commits, pull requests, repos, stars, followers. the whole count, not a badge."],
-  ["02", "the year as one waveform", "every day of the year drawn as a single wave, with the loudest day labelled."],
+  ["02", "the year as one waveform", "every day of the year drawn as a single wave, with the loudest days labelled."],
   ["03", "your loudest day", "the exact date you went hardest, and the one right behind it."],
   ["04", "your streak", "longest run of days without a break, where it started and where it broke."],
   ["05", "the quiet half", "how many days you touched nothing at all. the number nobody puts on a resume."],
@@ -25,10 +25,10 @@ const GETS = [
   ["12", `${year + 1}, predicted`, "seven outcomes with odds that add to 100, the signals behind them, and what would move them."],
 ];
 
-const STEPS = [
-  ["step 01", "type a username", "yours, your tech lead's, the person whose profile you keep opening at midnight. public data only, no login, nothing stored."],
-  ["step 02", "we read the whole year", `the contribution calendar, every repo you own, and up to 300 pull request titles from ${year}. under ten seconds.`],
-  ["step 03", "read it, then share it", "copy the bars, send the link. it reads the same for everybody who opens it."],
+const STEPS: [string, string, string][] = [
+  ["1", "type a username", "yours, your tech lead's, the person whose profile you keep opening at midnight. public data only, no login, nothing stored."],
+  ["2", "we read the whole year", `the contribution calendar, every repo you own, and up to 500 pull request titles from ${year}. under ten seconds.`],
+  ["3", "read it, then share it", "copy the bars, send the link. it reads the same for everybody who opens it."],
 ];
 
 const FAQ: [string, string[]][] = [
@@ -79,28 +79,36 @@ const FAQ: [string, string[]][] = [
 export default function Home() {
   return (
     <>
-      <div className="page">
-        <nav className="nav">
-          <span className="brand">
-            git<span>rap</span>
-          </span>
-          <div className="navlinks">
-            <a href="#what">what you get</a>
-            <a href="#how">how it works</a>
-            <a href="#faq">questions</a>
-          </div>
-        </nav>
+      <div className="navwrap">
+        <div className="page">
+          <nav className="nav">
+            <a className="brand" href="/">
+              git<span>rap</span>
+            </a>
+            <div className="navlinks">
+              <a href="#what">what you get</a>
+              <a href="#how">how it works</a>
+              <a href="#faq">questions</a>
+              <a href="#top">wrap mine</a>
+            </div>
+          </nav>
+        </div>
+      </div>
 
-        <header className="hero sec-first">
-          <span className="pill">
-            <span className="dot" /> not made by <b>github</b>
+      <div className="page" id="top">
+        <header className="hero">
+          <span className="badge">
+            <span className="dot">g</span> not made by <b>github</b>
           </span>
-          <h1 style={{ marginTop: 22 }}>
-            github wrapped {year}. <span className="it">your year, rapped back to you.</span>
+
+          <h1>
+            github wrapped {year} <span className="it">your year, rapped back to you.</span>
           </h1>
+
           <p className="lede">
-            type a username. get your numbers, your loudest day, your streak, four verses written from your
-            commit log, a roast you did not ask for, and the odds on where you land in {year + 1}.
+            type a username. get <b>your numbers</b>, <b>your loudest day</b>, <b>your streak</b>, four verses
+            written from your commit log, a roast you did not ask for, and the odds on where you land in{" "}
+            {year + 1}.
           </p>
 
           <Form autoFocus id="hero" />
@@ -116,23 +124,20 @@ export default function Home() {
           <div className="samples">
             {SAMPLES.map((s) => (
               <a className="sample" key={s.login} href={`/${s.login}`}>
-                <img src={`https://github.com/${s.login}.png?size=80`} alt="" width={34} height={34} />
+                <img src={`https://github.com/${s.login}.png?size=80`} alt="" width={36} height={36} />
                 <b>@{s.login}</b>
                 <small>{s.note}</small>
               </a>
             ))}
           </div>
-          <p className="trust" style={{ marginTop: 16 }}>
-            <span>real reports, built from public commits</span>
-          </p>
         </header>
 
-        <section className="sec" id="what">
+        <section className="sec center" id="what">
           <p className="eyebrow">twelve things</p>
           <h2>
             what you get. <span className="it">all of it from the log.</span>
           </h2>
-          <div className="numlist">
+          <div className="numlist" style={{ textAlign: "left" }}>
             {GETS.map(([n, title, body]) => (
               <div className="item" key={n}>
                 <i>{n}</i>
@@ -143,12 +148,12 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="sec" id="how">
+        <section className="sec center" id="how">
           <p className="eyebrow">three steps</p>
           <h2>
-            how it works. <span className="it">no account, no waiting room.</span>
+            how it <span className="it">works.</span>
           </h2>
-          <div className="steps">
+          <div className="steps" style={{ textAlign: "left" }}>
             {STEPS.map(([n, title, body]) => (
               <div className="step" key={n}>
                 <i>{n}</i>
@@ -160,12 +165,12 @@ export default function Home() {
           <p className="pull">every number on the report links back to a number on your profile.</p>
         </section>
 
-        <section className="sec" id="faq">
+        <section className="sec center" id="faq">
           <p className="eyebrow">before you ask</p>
           <h2>
-            questions, answered. <span className="it">briefly.</span>
+            questions, <span className="it">answered.</span>
           </h2>
-          <div className="faq">
+          <div className="faq narrow" style={{ textAlign: "left", marginLeft: "auto", marginRight: "auto" }}>
             {FAQ.map(([q, answers]) => (
               <details key={q}>
                 <summary>{q}</summary>

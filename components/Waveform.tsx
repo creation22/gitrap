@@ -31,7 +31,7 @@ export default function Waveform({ counts, peaks }: { counts: number[]; peaks: P
       const gap = w / n;
       const bar = Math.max(1, gap * 0.62);
 
-      ctx.fillStyle = "#262220";
+      ctx.fillStyle = "#e7e7ea";
       ctx.fillRect(0, mid - 0.5, w, 1);
 
       for (let i = 0; i < n; i++) {
@@ -40,11 +40,11 @@ export default function Waveform({ counts, peaks }: { counts: number[]; peaks: P
         const x = i * gap + (gap - bar) / 2;
         const ratio = v / max;
         ctx.fillStyle =
-          v === 0 ? "#332d2a" : ratio > 0.55 ? "#ff6a1f" : ratio > 0.2 ? "#d4501a" : "#8a2d08";
+          v === 0 ? "#e2e2e6" : ratio > 0.55 ? "#0355fd" : ratio > 0.2 ? "#5b8cff" : "#a8c2ff";
         ctx.fillRect(x, mid - amp, bar, amp * 2);
       }
 
-      ctx.font = '500 10px "JetBrains Mono", ui-monospace, monospace';
+      ctx.font = '600 11px "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif';
       ctx.textBaseline = "alphabetic";
       // Two peaks can sit days apart. Keep a label off any label already drawn
       // by lifting it a line at a time.
@@ -61,9 +61,9 @@ export default function Waveform({ counts, peaks }: { counts: number[]; peaks: P
           if (y < 11) { y = 11; break; }
         }
         placed.push({ left, right, y });
-        ctx.fillStyle = "#f0eae1";
+        ctx.fillStyle = "#0a0a0a";
         ctx.fillText(p.label, left, y);
-        ctx.fillStyle = "#ff6a1f";
+        ctx.fillStyle = "#0355fd";
         ctx.fillRect(x - 0.5, y + 3, 1, 5);
       }
     }

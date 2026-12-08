@@ -71,17 +71,22 @@ function ReportBody({
 
   return (
     <>
+      <div className="navwrap">
+        <div className="page">
+          <nav className="nav">
+            <a className="brand" href="/">
+              git<span>rap</span>
+            </a>
+            <div className="navlinks">
+              <a href="#bars">the bars</a>
+              <a href="#breakdown">breakdown</a>
+              <a href="#sideb">{a.year + 1}</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+
       <div className="page">
-        <nav className="nav">
-          <a className="brand" href="/">
-            git<span>rap</span>
-          </a>
-          <div className="navlinks">
-            <a href="#bars">the bars</a>
-            <a href="#breakdown">breakdown</a>
-            <a href="#sideb">{a.year + 1}</a>
-          </div>
-        </nav>
 
         {/* ---------------- side a: cover ---------------- */}
         <header className="rhead">
@@ -95,7 +100,7 @@ function ReportBody({
                 {a.profile.company ? ` / ${a.profile.company.trim().toLowerCase()}` : ""}
               </span>
             </div>
-            <span className="pill" style={{ marginLeft: "auto" }}>
+            <span className="badge" style={{ marginLeft: "auto" }}>
               <span className="dot" /> {p.archetype}
             </span>
           </div>
@@ -201,9 +206,7 @@ function ReportBody({
           </div>
 
           <div className="roast">
-            <p className="eyebrow" style={{ marginBottom: 16 }}>
-              the roast
-            </p>
+            <p className="eyebrow">the roast</p>
             <p>{burn}</p>
           </div>
         </section>
@@ -369,8 +372,8 @@ function ReportBody({
 
       {/* ---------------- side b ---------------- */}
       <section className="sideb">
-        <div className="page" style={{ paddingTop: 80, paddingBottom: 80 }} id="sideb">
-          <p className="eyebrow cool">side b / the forecast</p>
+        <div className="page sec" id="sideb">
+          <p className="eyebrow">side b / the forecast</p>
           <h2>
             where @{a.login} lands in {a.year + 1}. <span className="it">a guess with its maths shown.</span>
           </h2>
@@ -402,7 +405,7 @@ function ReportBody({
             ))}
           </div>
 
-          <p className="eyebrow cool" style={{ marginTop: 52 }}>
+          <p className="eyebrow" style={{ marginTop: 52 }}>
             side b / the signals behind it
           </p>
           <div className="signals">
@@ -419,7 +422,7 @@ function ReportBody({
             ))}
           </div>
 
-          <p className="eyebrow cool" style={{ marginTop: 52 }}>
+          <p className="eyebrow" style={{ marginTop: 52 }}>
             side b / what would move it
           </p>
           <div className="movers">
@@ -520,6 +523,9 @@ function Failure({ error, login }: { error: unknown; login: string }) {
         <a className="brand" href="/">
           git<span>rap</span>
         </a>
+        <div className="navlinks">
+          <a href="/">start over</a>
+        </div>
       </nav>
       <section className="sec sec-first">
         <p className="eyebrow">no record pressed</p>
