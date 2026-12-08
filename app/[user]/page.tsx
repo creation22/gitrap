@@ -188,13 +188,13 @@ function ReportBody({
           <div className="verses">
             <div className="verse hook">
               <h3>{rap.hook.label}</h3>
-              <p className="bars">{rap.hook.bars.join("\n")}</p>
+              <div className="bars">{rap.hook.bars.map((line, i) => (<span className="bar" key={i}>{line}</span>))}</div>
               <p className="cites">{rap.hook.cites.join(" / ")}</p>
             </div>
             {rap.verses.map((v) => (
               <div className="verse" key={v.label}>
                 <h3>{v.label}</h3>
-                <p className="bars">{v.bars.join("\n")}</p>
+                <div className="bars">{v.bars.map((line, i) => (<span className="bar" key={i}>{line}</span>))}</div>
                 <p className="cites">{v.cites.join(" / ")}</p>
               </div>
             ))}
