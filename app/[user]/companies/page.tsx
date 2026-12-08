@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HBar, Ring } from "@/components/Charts";
+import Logo from "@/components/Logo";
 import { analyze } from "@/lib/analyze";
 import { COMPANY_COUNT, SECTOR_COUNT, matchCompanies, sectorFit } from "@/lib/companies";
 import { getWrap, wrapYear } from "@/lib/github";
@@ -85,6 +86,7 @@ export default async function Board({ params }: Params) {
         {all.slice(0, 18).map((m, i) => (
           <div className="btile" key={m.name}>
             <span className="rk">{String(i + 1).padStart(2, "0")}</span>
+            <Logo name={m.name} size={38} />
             <Ring value={m.fit} size={52} />
             <div>
               <b>{m.name}</b>
@@ -114,7 +116,10 @@ export default async function Board({ params }: Params) {
             {all.map((m, i) => (
               <tr key={m.name}>
                 <td className="num dim">{i + 1}</td>
-                <td className="nm">{m.name}</td>
+                <td className="nm">
+                  <Logo name={m.name} size={20} />
+                  {m.name}
+                </td>
                 <td className="sc">{m.sector}</td>
                 <td className="br">
                   {"".padEnd(0)}

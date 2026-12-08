@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Waveform from "./Waveform";
 import { Dial, Donut, Heat, HeatKey, HBar, Legend, Picto, Ring, Stack } from "./Charts";
+import Logo from "./Logo";
 import { fmt, fmtDate, fmtBytes, type Analysis } from "@/lib/analyze";
 import type { Prediction } from "@/lib/predict";
 import type { Match } from "@/lib/companies";
@@ -468,43 +469,6 @@ function buildCards({
     ),
   });
 
-  // 8 -------------------------------------------------- the hook
-  cards.push({
-    key: "hook",
-    label: "the hook",
-    dark: true,
-    node: (
-      <div className="c-bars">
-        <p className="kicker on-dark">{rap.title} / hook</p>
-        <div className="barlines big">
-          {rap.hook.bars.map((line, n) => (
-            <span key={n}>{line}</span>
-          ))}
-        </div>
-        <p className="cites">{rap.hook.cites.join(" / ")}</p>
-      </div>
-    ),
-  });
-
-  // 9..12 ----------------------------------------------- the verses
-  for (const v of rap.verses) {
-    cards.push({
-      key: v.label,
-      label: v.label,
-      node: (
-        <div className="c-bars light">
-          <p className="kicker">{v.label}</p>
-          <div className="barlines">
-            {v.bars.map((line, n) => (
-              <span key={n}>{line}</span>
-            ))}
-          </div>
-          <p className="cites">{v.cites.join(" / ")}</p>
-        </div>
-      ),
-    });
-  }
-
   // 13 -------------------------------------------------- the roast
   cards.push({
     key: "roast",
@@ -578,23 +542,28 @@ function buildCards({
     ),
   });
 
-  // 16b ------------------------------------------------ the shortlist
+  // 16b ------------------------------------------------ the top three
   cards.push({
     key: "fit",
-    label: "the shortlist",
+    label: "the top three",
     node: (
       <div className="c-pad">
         <p className="kicker">{pool.toLocaleString("en")} employers scored</p>
         <h2>
-          your twelve <span className="it">closest fits.</span>
+          your three <span className="it">closest fits.</span>
         </h2>
-        <div className="fitgrid">
-          {m.slice(0, 12).map((c) => (
-            <div className="fitile" key={c.name}>
-              <Ring value={c.fit} />
-              <div>
-                <b>{c.name}</b>
-                <i>{c.sector}</i>
+        <div className="podium">
+          {m.slice(0, 3).map((c, n) => (
+            <div className="pod" key={c.name}>
+              <span className="pn">{n + 1}</span>
+              <Logo name={c.name} size={76} eager />
+              <b>{c.name}</b>
+              <i>{c.sector}</i>
+              <Ring value={c.fit} size={54} />
+              <div className="tagrow">
+                {c.why.slice(0, 3).map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
               </div>
             </div>
           ))}

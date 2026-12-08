@@ -526,7 +526,7 @@ export function matchCompanies(a: Analysis, w: WorkProfile, p: Prediction, limit
     sector: r.c.sector,
     bucket: r.c.bucket,
     bar: r.c.bar,
-    fit: Math.round(40 + Math.pow((r.score - lo) / span, 1.7) * 58),
+    fit: Math.round(40 + Math.pow((r.score - lo) / span, 2.6) * 58),
     why: r.why,
   }));
 

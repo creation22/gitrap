@@ -44,7 +44,7 @@ export default async function Report({ params }: Params) {
       p={p}
       burn={roast(a)}
       w={w}
-      m={spread(all, 2, 12)}
+      m={spread(all, 1, 3)}
       sectors={sectorFit(all)}
       pool={COMPANY_COUNT}
     />
